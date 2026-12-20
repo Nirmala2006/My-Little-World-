@@ -1,0 +1,457 @@
+
+Conversation with Gemini
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>DearDays – Every day has a story.</title>
+
+<meta name="theme-color" content="#7651A6">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+
+:root{--ac:#7651A6;--on:#fff;--acx:#7651A6;--card:rgba(255,248,255,.88);--tx:#292238;--mu:#6b5a85;--ln:#E9DDF8;--dim:0;--wp:linear-gradient(160deg,#FFF8FF,#E9DDF8 55%,#B99BE5);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{--card:rgba(41,34,56,.9);--tx:#FFF8FF;--mu:#cdb9ec;--ln:#4a3d66;--dim:.5;--acx:#D5BFF5}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:rgba(41,34,56,.9);--tx:#FFF8FF;--mu:#cdb9ec;--ln:#4a3d66;--dim:.5;--acx:#D5BFF5}}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+*{box-sizing:border-box}
+
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;color:var(--tx);background:linear-gradient(rgba(41,34,56,var(--dim)),rgba(41,34,56,var(--dim))),var(--wp);background-attachment:fixed;min-height:100vh}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--card);backdrop-filter:blur(12px)}
+
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;margin:.3em 0}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 12px 40px;position:relative;z-index:2}
+
+header.card{text-align:center;margin-top:12px}
+
+.logo{font:700 2.2rem Georgia,serif;color:var(--acx);margin:0}
+
+.tag{margin:0;color:var(--mu);font-style:italic}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);backdrop-filter:blur(12px);display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:0 0 18px 18px;margin-top:8px}
+
+nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--tx);min-height:40px;display:flex;align-items:center}
+
+nav a[aria-current]{background:var(--ac);color:var(--on)}
+
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(118,81,166,.18);backdrop-filter:blur(8px);margin:14px 0}
+
+.btn{background:var(--ac);color:var(--on);border:2px solid var(--ac);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer;min-height:44px}
+
+.btn.alt{background:transparent;color:var(--acx);border-color:var(--acx)}
+
+.btn.sm{min-height:36px;padding:4px 12px;font-size:.9rem}
+
+.btn:hover{filter:brightness(1.08)}
+
+:focus-visible{outline:3px solid var(--acx);outline-offset:2px}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:transparent;border:2px solid var(--ln);border-radius:14px;padding:10px;margin:4px 0 10px}
+
+input[type=range]{padding:0;border:0}input[type=file]{border-style:dashed}
+
+fieldset{border:2px solid var(--ln);border-radius:14px;margin:6px 0 12px}
+
+.chip{background:transparent;border:2px solid var(--ln);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px;margin:3px}
+
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+
+.err{color:#c0334d;min-height:1.3em;margin:0}
+
+.stat{background:var(--ln);color:#292238;border-radius:18px;padding:8px 18px;text-align:center}.stat b{display:block;font-size:1.8rem}
+
+.rem{background:var(--ln);color:#292238;border-radius:14px;padding:10px}
+
+.eh{display:flex;gap:12px;align-items:center}.em{font-size:2rem}.eh h3{margin:0}small,.mu{color:var(--mu)}
+
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.poem{font:italic 1.2rem/1.7 Georgia,serif;white-space:pre-line;margin:12px 0;padding:14px;border-left:5px solid var(--ac);min-height:9em}
+
+.poem.t::after{content:"|";animation:bl 1s steps(2) infinite}.poem.glow{text-shadow:0 0 12px var(--ac)}
+
+@keyframes bl{50%{opacity:0}}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{text-align:center;color:var(--mu);font-size:.85rem}
+
+.cal button{aspect-ratio:1;min-width:0;border:1px solid var(--ln);background:transparent;color:var(--tx);border-radius:12px;font:inherit;position:relative;cursor:pointer}
+
+.cal .has{background:var(--ln);color:#292238}.cal .tod{border:2px solid var(--ac)}.cal .sel{outline:3px solid var(--acx)}
+
+.cal i{position:absolute;right:3px;bottom:2px;font:700 .65rem sans-serif;background:var(--ac);color:var(--on);border-radius:9px;padding:0 5px}
+
+.mc{text-align:center}.mc .big{font-size:2.4rem}
+
+.stage{position:relative;height:380px;overflow:hidden;border:2px dashed var(--ln);border-radius:18px;background:rgba(255,255,255,.25)}
+
+.stk{position:absolute;touch-action:none;user-select:none;cursor:grab;line-height:1;border-radius:6px}.stk.on{outline:2px dashed var(--acx)}
+
+.th{height:80px;border-radius:14px;border:2px solid var(--ln);margin-bottom:8px}
+
+.modal{position:fixed;inset:0;background:rgba(41,34,56,.6);display:grid;place-items:center;z-index:120}.modal .card{max-width:340px;margin:16px}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#292238;color:#fff;padding:10px 18px;border-radius:999px;z-index:130;max-width:90%;text-align:center}
+
+#fx,#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}#fx{z-index:70}
+
+.fx{position:absolute;opacity:0;animation-fill-mode:forwards;animation-timing-function:ease-in-out}
+
+.rise{bottom:-40px;animation-name:rise}.fall{top:-40px;animation-name:fall}.drift{animation-name:drift}
+
+@keyframes rise{0%{transform:translate(0,0) rotate(-12deg);opacity:0}15%{opacity:1}50%{transform:translate(25px,-50vh) rotate(12deg)}100%{transform:translate(-25px,-110vh) rotate(-12deg);opacity:0}}
+
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(112vh) rotate(360deg);opacity:.9}}
+
+@keyframes drift{0%{transform:translateX(0);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateX(115vw);opacity:0}}
+
+.amb{position:absolute;opacity:.35;animation:bob 6s ease-in-out infinite}
+
+@keyframes bob{50%{transform:translateY(-18px) rotate(8deg)}}
+
+footer{text-align:center;color:var(--tx);padding:14px}
+
+.sr{position:absolute;left:-9999px}
+
+@media (prefers-reduced-motion:reduce){.amb,.poem.t::after{animation:none}}
+
+.stk.on{outline:2px dashed var(--acx)}
+
+[hidden]{display:none!important}
+
+#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(160deg,#292238,#5a4486 60%,#7651A6);color:#FFF8FF;text-align:center;padding:20px}
+
+#lock .box{max-width:320px;width:100%}#lock .logo{color:#fff;font-size:2.6rem}
+
+#lock input{text-align:center;color:#fff;border-color:#B99BE5;font-size:1.3rem;letter-spacing:.3em}
+
+#lock input::placeholder{letter-spacing:0;color:#cdb9ec;font-size:.95rem}
+
+#lock .btn{width:100%;margin-top:6px;background:#B99BE5;border-color:#B99BE5;color:#292238}#lock .btn.alt{background:transparent;color:#E9DDF8}
+
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin:22px auto;max-width:220px}.bar i{display:block;height:100%;width:0;background:#E9DDF8;animation:ld 1.8s forwards}
+
+@keyframes ld{to{width:100%}}
+
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;background:var(--card);backdrop-filter:blur(12px);padding:6px 14px;border-radius:0 0 22px 22px}
+
+.appbar .logo{font-size:1.5rem}
+
+.dots{background:transparent;border:0;font-size:1.7rem;color:var(--tx);width:44px;height:44px;border-radius:50%;cursor:pointer}
+
+.menu{position:absolute;right:8px;top:100%;background:var(--card);backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 12px 30px rgba(41,34,56,.35);padding:6px;min-width:230px;max-height:75vh;overflow:auto;z-index:30}
+
+.menu a{display:flex;gap:10px;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--tx)}.menu a[aria-current]{background:var(--ac);color:var(--on)}.menu a:hover{background:var(--ln);color:#292238}
+
+</style></head>
+
+<body>
+
+<div id="deco" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<header class="appbar"><p class="logo">💜 DearDays</p><button class="dots" id="dots" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="nav" aria-label="Main menu" hidden></div></header>
+
+<main id="main" tabindex="-1"><noscript>DearDays needs JavaScript to run.</noscript></main>
+
+<footer><small style="color:inherit">DearDays v1.0.0 · Designed &amp; Developed by Darshana.D</small></footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div><div id="lock"></div>
+
+<script>
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const p2=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const KEY="dd_v1",WK="dd_wall";
+
+let S={entries:[],moods:[],pf:[],st:[],theme:"lavender",dark:null,wall:false,lp:{}};
+
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Couldn’t save – browser storage is full or blocked.");return false}}
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+
+function ask(msg,yes){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><p>${E(msg)}</p><div class="row"><button class="btn" id="y">Yes, continue</button><button class="btn alt" id="n">Cancel</button></div></div>`;document.body.appendChild(m);$("#n",m).focus();$("#n",m).onclick=()=>m.remove();$("#y",m).onclick=()=>{m.remove();yes()}}
+
+const MOODS={happy:{e:"😊",n:"Happy",p:["💖","✨","💜","🌸"],k:"rise"},sad:{e:"🌧️",n:"Sad",p:["💧","☁️","💧"],k:"fall"},calm:{e:"🌿",n:"Calm",p:["☁️","⭐","☁️","🌿"],k:"drift"},excited:{e:"✨",n:"Excited",p:["✨","🎉","🎊","⭐"],k:"fall"},sleepy:{e:"🌙",n:"Sleepy",p:["🌙","Z","z","Z"],k:"rise"},frustrated:{e:"☁️",n:"Frustrated",p:["☁️","🌫️","💨"],k:"drift"}};
+
+const THEMES={lavender:{n:"Lavender Dreams",bg:"linear-gradient(160deg,#FFF8FF,#E9DDF8 55%,#B99BE5)",ac:"#7651A6"},pink:{n:"Pink Romance",bg:"linear-gradient(160deg,#FFE6F1,#FBC9E0 55%,#F6A6CB)",ac:"#B0316F"},blue:{n:"Blue Sky",bg:"linear-gradient(180deg,#E3F2FF,#BFE0FF 55%,#8EC5FA)",ac:"#2468AE"},midnight:{n:"Midnight Purple",bg:"linear-gradient(160deg,#292238,#3b2f55 55%,#5a4486)",ac:"#B99BE5",on:"#292238"},floral:{n:"Floral Garden",bg:"radial-gradient(circle at 20% 20%,#F9E1F0 0 20%,transparent 21%),radial-gradient(circle at 80% 70%,#E3F3D9 0 25%,transparent 26%),linear-gradient(160deg,#FFF1F5,#EAF7E4)",ac:"#4F8A4C"},starry:{n:"Starry Night",bg:"radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 80%,#fff,transparent),linear-gradient(160deg,#0f0c29,#302b63 60%,#24243e)",ac:"#B99BE5",on:"#292238"}};
+
+const POEMS={
+
+happy:["Today the sunlight found your name\nand wrote it on the sky.\nLet your laughter wander free—\nit knows exactly how to fly.","Little joys are glitter, love,\nscattered on the floor.\nGather every shining piece;\nyour heart has room for more.","You bloomed again this morning,\nsoft petals, bright and brave.\nThe world feels sweeter when you smile—\nkeep the glow you gave."],
+
+sad:["Rain is only the sky\nletting go of what it held.\nYou may soften, too, and rest—\nsunshine is never far from the field.","It’s okay to be quiet today,\nto let the heavy hours drift by.\nEven the moon is sometimes thin,\nyet it keeps its place in the sky.","Tender days still count, dear heart,\nthough they move so slow.\nYou have crossed the storms before;\nsoft mornings will grow."],
+
+calm:["Breathe in the lavender hush,\nbreathe out the day’s long race.\nThe clouds are in no hurry—\nneither is your place.","Like a lantern on still water,\nyour peace glows warm and low.\nNothing here needs rushing;\nlet the quiet gently flow.","A single star, a steady breath,\na wide and open sky.\nYou are right where you need to be,\nand time can wander by."],
+
+excited:["Sparkles in your pocket,\nthe future knocking loud!\nGo chase the bright tomorrow—\nyou’re allowed to feel so proud.","Your heart is a firework\nlaunching toward the night.\nLet it burst in colour—\nthe world could use your light.","Big feelings, bigger dreams,\nconfetti in the air!\nSay yes to the thrilling thing;\nthe magic’s waiting there."],
+
+sleepy:["The moon has tucked the stars in;\nit’s time you rest as well.\nLet the day fold up its pages—\ndreams have stories to tell.","Soft blankets, softer thoughts,\nthe night hums low and slow.\nYou did enough today, love.\nClose your eyes and go.","Zzz… the clouds are pillows,\nthe lullabies are near.\nTomorrow can wait politely;\nrest is gentle here."],
+
+frustrated:["Storm clouds pass, dear one,\neven the loud ones do.\nTake a breath, unclench your hands—\nthe sky is clearing for you.","Not every day will fit you right,\nand that is fine to say.\nSet it down and step out slowly;\nsoft light finds a way.","You’re allowed to feel it all,\nthe tangle and the knot.\nUntie it one small breath at a time—\nyou’re stronger than you thought."]};
+
+const REM=["Drink some water and take a deep breath 💧","Write down one thing you’re grateful for 🌸","Be gentle with yourself today 💜","Take a tiny break and stretch ✨","Capture a small moment that made you smile 📖","Message someone you love 💌","You’re doing better than you think ⭐"];
+
+const VIEWS=[["home","Home","🏠"],["diary","My Diary","📖"],["write","Write a Memory","✏️"],["mood","Mood Tracker","🌈"],["voice","Voice Diary","🎙️"],["stickers","Stickers","🎀"],["themes","Wallpapers & Themes","🖼️"],["calendar","Calendar","📅"],["favorites","Favorites","⭐"],["settings","Settings","⚙️"],["about","About DearDays","💜"]];
+
+let form={mood:"happy",int:3},editId=null,wDate=iso(new Date()),saved=null,filt={q:"",m:"",d:""},now=new Date(),cal={y:now.getFullYear(),m:now.getMonth(),sel:iso(now)},selSt=null,typer=0,cur="home";
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function apply(){const t=THEMES[S.theme]||THEMES.lavender,r=document.documentElement;const dark=S.dark===null?matchMedia("(prefers-color-scheme: dark)").matches:S.dark;r.dataset.theme=dark?"dark":"light";r.style.setProperty("--ac",t.ac);r.style.setProperty("--on",t.on||"#fff");let w=t.bg;if(S.wall){try{const d=localStorage.getItem(WK);if(d)w="url("+d+") center/cover no-repeat"}catch(e){}}r.style.setProperty("--wp",w)}
+
+function burst(m,n,pal){if(reduce)return;const M=MOODS[m],P=pal||M.p;n=n||(m==="excited"?40:26);for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent=P[i%P.length];s.className="fx "+M.k;s.style.left=Math.random()*100+"%";s.style.fontSize=14+Math.random()*20+"px";s.style.animationDelay=Math.random()*1.5+"s";s.style.animationDuration=(M.k==="fall"?3:6)+Math.random()*3+"s";if(M.k==="drift"){s.style.left="-10%";s.style.top=Math.random()*80+"%"}$("#fx").appendChild(s);setTimeout(()=>s.remove(),11000)}}
+
+function deco(){const d=$("#deco"),a=["✨","💜","⭐","🌸","🦋","💖"];for(let i=0;i<14;i++){const s=document.createElement("span");s.className="amb";s.textContent=a[i%a.length];s.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*90}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*5}s`;d.appendChild(s)}}
+
+const mchips=(sel)=>Object.entries(MOODS).map(([k,M])=>`<button type="button" class="chip" data-a="pick" data-v="${k}" aria-pressed="${k===sel}">${M.e} ${M.n}</button>`).join("");
+
+const dots=n=>"●".repeat(n)+"○".repeat(5-n);
+
+function ec(e){const M=MOODS[e.mood]||MOODS.happy;return `<article class="card"><div class="eh"><span class="em" aria-hidden="true">${M.e}</span><div><h3>${E(e.title)}</h3><small>${fmt(e.d)} · ${M.n} · intensity ${e.int}/5 ${dots(e.int)}</small></div></div><p class="tx">${E(e.text)}</p><div class="row"><button class="btn alt sm" data-a="fav" data-id="${e.id}" aria-pressed="${!!e.fav}">${e.fav?"♥ Favourite":"♡ Favourite"}</button><button class="btn alt sm" data-a="edit" data-id="${e.id}">Edit</button><button class="btn alt sm" data-a="del" data-id="${e.id}">Delete</button></div></article>`}
+
+const byNew=a=>[...a].sort((x,y)=>y.ts-x.ts);
+
+function pickPoem(m){const arr=POEMS[m];let used=S.lp[m]||[];let av=arr.map((_,i)=>i).filter(i=>!used.includes(i));if(!av.length){const last=used[used.length-1];used=[];av=arr.map((_,i)=>i).filter(i=>i!==last)}const i=av[Math.floor(Math.random()*av.length)];used.push(i);S.lp[m]=used;return {id:m+":"+i,mood:m,text:arr[i]}}
+
+const R={};
+
+R.home=el=>{const n=S.entries.length,h=new Date().getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening",doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+
+el.innerHTML=`<section class="card"><h2>${g}, dear friend 💜</h2><p>Welcome to DearDays – a cosy corner for your thoughts, moods and memories.</p><p><b>${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</b></p><p class="rem">Today’s reminder: ${REM[doy%REM.length]}</p><div class="row"><div class="stat"><b>${n}</b>${n===1?"memory":"memories"}</div><button class="btn" data-a="go" data-h="write">✏️ Quick Write</button></div></section><h2>Recent entries</h2>${n?byNew(S.entries).slice(0,3).map(ec).join(""):'<p class="card">No memories yet – your first story is waiting. ✨</p>'}`};
+
+function dl(){const f=filt,q=f.q.toLowerCase();const l=byNew(S.entries.filter(e=>(!q||(e.title+" "+e.text).toLowerCase().includes(q))&&(!f.m||e.mood===f.m)&&(!f.d||e.d===f.d)));$("#dl").innerHTML=l.length?l.map(ec).join(""):'<p class="card">No memories match. Try clearing the filters.</p>'}
+
+R.diary=el=>{el.innerHTML=`<h2>My Diary</h2><div class="card"><label for="fq">Search title or content</label><input id="fq" type="search" value="${E(filt.q)}"><label for="fm">Mood</label><select id="fm"><option value="">All moods</option>${Object.entries(MOODS).map(([k,M])=>`<option value="${k}"${filt.m===k?" selected":""}>${M.e} ${M.n}</option>`).join("")}</select><label for="fd">Date</label><input id="fd" type="date" value="${filt.d}"><button class="btn alt sm" data-a="clr">Clear filters</button></div><div id="dl"></div>`;dl()};
+
+R.write=el=>{if(saved)return note(el);const e=editId&&S.entries.find(x=>x.id===editId);form.mood=e?e.mood:form.mood;form.int=e?e.int:form.int;
+
+el.innerHTML=`<h2>${e?"Edit memory":"Write a Memory"}</h2><form class="card" id="wf" novalidate><label for="t">Title</label><input id="t" maxlength="80" value="${E(e?e.title:"")}"><label for="c">Your story</label><textarea id="c" rows="8">${E(e?e.text:"")}</textarea><p>Date: <b>${fmt(e?e.d:wDate)}</b> (added automatically)</p><fieldset><legend>How do you feel?</legend>${mchips(form.mood)}</fieldset><label for="ir">Intensity: <output id="io">${form.int}</output>/5</label><input type="range" id="ir" min="1" max="5" value="${form.int}" data-o="io"><p class="err" id="err" role="alert"></p><button class="btn">${e?"Save changes":"Save memory"}</button> ${e?'<button type="button" class="btn alt" data-a="go" data-h="diary">Cancel</button>':""}</form>${(()=>{const l=S.entries.filter(x=>x.d===wDate&&x.id!==editId);return l.length?'<h3>Earlier on this day</h3>'+l.map(ec).join(''):''})()}`};
+
+function saveEntry(){const t=$("#t").value.trim(),c=$("#c").value.trim();if(!c){$("#err").textContent="Ple இதுல கொஞ்சம் சேஞ்சஸ் மட்டும் பண்ணனும். டியர் டேஸ்ல வந்து மை லிட்டில் வேர்ல்ட்னு வை. அதுக்கப்புறம் நேம் Darshana D இருக்கும். அந்த நேம் வர இடத்துல எல்லாம் Nirmala D nu vachittu full ah send pannu
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Little World – Every day has a story.</title>
+<meta name="theme-color" content="#7651A6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ac:#7651A6;--on:#fff;--acx:#7651A6;--card:rgba(255,248,255,.88);--tx:#292238;--mu:#6b5a85;--ln:#E9DDF8;--dim:0;--wp:linear-gradient(160deg,#FFF8FF,#E9DDF8 55%,#B99BE5);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--card:rgba(41,34,56,.9);--tx:#FFF8FF;--mu:#cdb9ec;--ln:#4a3d66;--dim:.5;--acx:#D5BFF5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:rgba(41,34,56,.9);--tx:#FFF8FF;--mu:#cdb9ec;--ln:#4a3d66;--dim:.5;--acx:#D5BFF5}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;color:var(--tx);background:linear-gradient(rgba(41,34,56,var(--dim)),rgba(41,34,56,var(--dim))),var(--wp);background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--card);backdrop-filter:blur(12px)}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;margin:.3em 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px 40px;position:relative;z-index:2}
+header.card{text-align:center;margin-top:12px}
+.logo{font:700 2.2rem Georgia,serif;color:var(--acx);margin:0}
+.tag{margin:0;color:var(--mu);font-style:italic}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);backdrop-filter:blur(12px);display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:0 0 18px 18px;margin-top:8px}
+nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--tx);min-height:40px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ac);color:var(--on)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(118,81,166,.18);backdrop-filter:blur(8px);margin:14px 0}
+.btn{background:var(--ac);color:var(--on);border:2px solid var(--ac);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--acx);border-color:var(--acx)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:.9rem}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--acx);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:transparent;border:2px solid var(--ln);border-radius:14px;padding:10px;margin:4px 0 10px}
+input[type=range]{padding:0;border:0}input[type=file]{border-style:dashed}
+fieldset{border:2px solid var(--ln);border-radius:14px;margin:6px 0 12px}
+.chip{background:transparent;border:2px solid var(--ln);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px;margin:3px}
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.err{color:#c0334d;min-height:1.3em;margin:0}
+.stat{background:var(--ln);color:#292238;border-radius:18px;padding:8px 18px;text-align:center}.stat b{display:block;font-size:1.8rem}
+.rem{background:var(--ln);color:#292238;border-radius:14px;padding:10px}
+.eh{display:flex;gap:12px;align-items:center}.em{font-size:2rem}.eh h3{margin:0}small,.mu{color:var(--mu)}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.poem{font:italic 1.2rem/1.7 Georgia,serif;white-space:pre-line;margin:12px 0;padding:14px;border-left:5px solid var(--ac);min-height:9em}
+.poem.t::after{content:"|";animation:bl 1s steps(2) infinite}.poem.glow{text-shadow:0 0 12px var(--ac)}
+@keyframes bl{50%{opacity:0}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{text-align:center;color:var(--mu);font-size:.85rem}
+.cal button{aspect-ratio:1;min-width:0;border:1px solid var(--ln);background:transparent;color:var(--tx);border-radius:12px;font:inherit;position:relative;cursor:pointer}
+.cal .has{background:var(--ln);color:#292238}.cal .tod{border:2px solid var(--ac)}.cal .sel{outline:3px solid var(--acx)}
+.cal i{position:absolute;right:3px;bottom:2px;font:700 .65rem sans-serif;background:var(--ac);color:var(--on);border-radius:9px;padding:0 5px}
+.mc{text-align:center}.mc .big{font-size:2.4rem}
+.stage{position:relative;height:380px;overflow:hidden;border:2px dashed var(--ln);border-radius:18px;background:rgba(255,255,255,.25)}
+.stk{position:absolute;touch-action:none;user-select:none;cursor:grab;line-height:1;border-radius:6px}.stk.on{outline:2px dashed var(--acx)}
+.th{height:80px;border-radius:14px;border:2px solid var(--ln);margin-bottom:8px}
+.modal{position:fixed;inset:0;background:rgba(41,34,56,.6);display:grid;place-items:center;z-index:120}.modal .card{max-width:340px;margin:16px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#292238;color:#fff;padding:10px 18px;border-radius:999px;z-index:130;max-width:90%;text-align:center}
+#fx,#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}#fx{z-index:70}
+.fx{position:absolute;opacity:0;animation-fill-mode:forwards;animation-timing-function:ease-in-out}
+.rise{bottom:-40px;animation-name:rise}.fall{top:-40px;animation-name:fall}.drift{animation-name:drift}
+@keyframes rise{0%{transform:translate(0,0) rotate(-12deg);opacity:0}15%{opacity:1}50%{transform:translate(25px,-50vh) rotate(12deg)}100%{transform:translate(-25px,-110vh) rotate(-12deg);opacity:0}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(112vh) rotate(360deg);opacity:.9}}
+@keyframes drift{0%{transform:translateX(0);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateX(115vw);opacity:0}}
+.amb{position:absolute;opacity:.35;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-18px) rotate(8deg)}}
+footer{text-align:center;color:var(--tx);padding:14px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){.amb,.poem.t::after{animation:none}}
+.stk.on{outline:2px dashed var(--acx)}
+[hidden]{display:none!important}
+#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(160deg,#292238,#5a4486 60%,#7651A6);color:#FFF8FF;text-align:center;padding:20px}
+#lock .box{max-width:320px;width:100%}#lock .logo{color:#fff;font-size:2.6rem}
+#lock input{text-align:center;color:#fff;border-color:#B99BE5;font-size:1.3rem;letter-spacing:.3em}
+#lock input::placeholder{letter-spacing:0;color:#cdb9ec;font-size:.95rem}
+#lock .btn{width:100%;margin-top:6px;background:#B99BE5;border-color:#B99BE5;color:#292238}#lock .btn.alt{background:transparent;color:#E9DDF8}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin:22px auto;max-width:220px}.bar i{display:block;height:100%;width:0;background:#E9DDF8;animation:ld 1.8s forwards}
+@keyframes ld{to{width:100%}}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;background:var(--card);backdrop-filter:blur(12px);padding:6px 14px;border-radius:0 0 22px 22px}
+.appbar .logo{font-size:1.5rem}
+.dots{background:transparent;border:0;font-size:1.7rem;color:var(--tx);width:44px;height:44px;border-radius:50%;cursor:pointer}
+.menu{position:absolute;right:8px;top:100%;background:var(--card);backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 12px 30px rgba(41,34,56,.35);padding:6px;min-width:230px;max-height:75vh;overflow:auto;z-index:30}
+.menu a{display:flex;gap:10px;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--tx)}.menu a[aria-current]{background:var(--ac);color:var(--on)}.menu a:hover{background:var(--ln);color:#292238}
+</style></head>
+<body>
+<div id="deco" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
+<div class="wrap">
+<header class="appbar"><p class="logo">💜 My Little World</p><button class="dots" id="dots" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="nav" aria-label="Main menu" hidden></div></header>
+<main id="main" tabindex="-1"><noscript>My Little World needs JavaScript to run.</noscript></main>
+<footer><small style="color:inherit">My Little World v1.0.0 · Designed &amp; Developed by Nirmala D</small></footer>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div><div id="lock"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const KEY="dd_v1",WK="dd_wall";
+let S={entries:[],moods:[],pf:[],st:[],theme:"lavender",dark:null,wall:false,lp:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Couldn’t save – browser storage is full or blocked.");return false}}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+function ask(msg,yes){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card" role="dialog" aria-modal="true"><p>${E(msg)}</p><div class="row"><button class="btn" id="y">Yes, continue</button><button class="btn alt" id="n">Cancel</button></div></div>`;document.body.appendChild(m);$("#n",m).focus();$("#n",m).onclick=()=>m.remove();$("#y",m).onclick=()=>{m.remove();yes()}}
+const MOODS={happy:{e:"😊",n:"Happy",p:["💖","✨","💜","🌸"],k:"rise"},sad:{e:"🌧️",n:"Sad",p:["💧","☁️","💧"],k:"fall"},calm:{e:"🌿",n:"Calm",p:["☁️","⭐","☁️","🌿"],k:"drift"},excited:{e:"✨",n:"Excited",p:["✨","🎉","🎊","⭐"],k:"fall"},sleepy:{e:"🌙",n:"Sleepy",p:["🌙","Z","z","Z"],k:"rise"},frustrated:{e:"☁️",n:"Frustrated",p:["☁️","🌫️","💨"],k:"drift"}};
+const THEMES={lavender:{n:"Lavender Dreams",bg:"linear-gradient(160deg,#FFF8FF,#E9DDF8 55%,#B99BE5)",ac:"#7651A6"},pink:{n:"Pink Romance",bg:"linear-gradient(160deg,#FFE6F1,#FBC9E0 55%,#F6A6CB)",ac:"#B0316F"},blue:{n:"Blue Sky",bg:"linear-gradient(180deg,#E3F2FF,#BFE0FF 55%,#8EC5FA)",ac:"#2468AE"},midnight:{n:"Midnight Purple",bg:"linear-gradient(160deg,#292238,#3b2f55 55%,#5a4486)",ac:"#B99BE5",on:"#292238"},floral:{n:"Floral Garden",bg:"radial-gradient(circle at 20% 20%,#F9E1F0 0 20%,transparent 21%),radial-gradient(circle at 80% 70%,#E3F3D9 0 25%,transparent 26%),linear-gradient(160deg,#FFF1F5,#EAF7E4)",ac:"#4F8A4C"},starry:{n:"Starry Night",bg:"radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 80%,#fff,transparent),linear-gradient(160deg,#0f0c29,#302b63 60%,#24243e)",ac:"#B99BE5",on:"#292238"}};
+const POEMS={
+happy:["Today the sunlight found your name\nand wrote it on the sky.\nLet your laughter wander free—\nit knows exactly how to fly.","Little joys are glitter, love,\nscattered on the floor.\nGather every shining piece;\nyour heart has room for more.","You bloomed again this morning,\nsoft petals, bright and brave.\nThe world feels sweeter when you smile—\nkeep the glow you gave."],
+sad:["Rain is only the sky\nletting go of what it held.\nYou may soften, too, and rest—\nsunshine is never far from the field.","It’s okay to be quiet today,\nto let the heavy hours drift by.\nEven the moon is sometimes thin,\nyet it keeps its place in the sky.","Tender days still count, dear heart,\nthough they move so slow.\nYou have crossed the storms before;\nsoft mornings will grow."],
+calm:["Breathe in the lavender hush,\nbreathe out the day’s long race.\nThe clouds are in no hurry—\nneither is your place.","Like a lantern on still water,\nyour peace glows warm and low.\nNothing here needs rushing;\nlet the quiet gently flow.","A single star, a steady breath,\na wide and open sky.\nYou are right where you need to be,\nand time can wander by."],
+excited:["Sparkles in your pocket,\nthe future knocking loud!\nGo chase the bright tomorrow—\nyou’re allowed to feel so proud.","Your heart is a firework\nlaunching toward the night.\nLet it burst in colour—\nthe world could use your light.","Big feelings, bigger dreams,\nconfetti in the air!\nSay yes to the thrilling thing;\nthe magic’s waiting there."],
+sleepy:["The moon has tucked the stars in;\nit’s time you rest as well.\nLet the day fold up its pages—\ndreams have stories to tell.","Soft blankets, softer thoughts,\nthe night hums low and slow.\nYou did enough today, love.\nClose your eyes and go.","Zzz… the clouds are pillows,\nthe lullabies are near.\nTomorrow can wait politely;\nrest is gentle here."],
+frustrated:["Storm clouds pass, dear one,\neven the loud ones do.\nTake a breath, unclench your hands—\nthe sky is clearing for you.","Not every day will fit you right,\nand that is fine to say.\nSet it down and step out slowly;\nsoft light finds a way.","You’re allowed to feel it all,\nthe tangle and the knot.\nUntie it one small breath at a time—\nyou’re stronger than you thought."]};
+const REM=["Drink some water and take a deep breath 💧","Write down one thing you’re grateful for 🌸","Be gentle with yourself today 💜","Take a tiny break and stretch ✨","Capture a small moment that made you smile 📖","Message someone you love 💌","You’re doing better than you think ⭐"];
+const VIEWS=[["home","Home","🏠"],["diary","My Diary","📖"],["write","Write a Memory","✏️"],["mood","Mood Tracker","🌈"],["voice","Voice Diary","🎙️"],["stickers","Stickers","🎀"],["themes","Wallpapers & Themes","🖼️"],["calendar","Calendar","📅"],["favorites","Favorites","⭐"],["settings","Settings","⚙️"],["about","About My Little World","💜"]];
+let form={mood:"happy",int:3},editId=null,wDate=iso(new Date()),saved=null,filt={q:"",m:"",d:""},now=new Date(),cal={y:now.getFullYear(),m:now.getMonth(),sel:iso(now)},selSt=null,typer=0,cur="home";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function apply(){const t=THEMES[S.theme]||THEMES.lavender,r=document.documentElement;const dark=S.dark===null?matchMedia("(prefers-color-scheme: dark)").matches:S.dark;r.dataset.theme=dark?"dark":"light";r.style.setProperty("--ac",t.ac);r.style.setProperty("--on",t.on||"#fff");let w=t.bg;if(S.wall){try{const d=localStorage.getItem(WK);if(d)w="url("+d+") center/cover no-repeat"}catch(e){}}r.style.setProperty("--wp",w)}
+function burst(m,n,pal){if(reduce)return;const M=MOODS[m],P=pal||M.p;n=n||(m==="excited"?40:26);for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent=P[i%P.length];s.className="fx "+M.k;s.style.left=Math.random()*100+"%";s.style.fontSize=14+Math.random()*20+"px";s.style.animationDelay=Math.random()*1.5+"s";s.style.animationDuration=(M.k==="fall"?3:6)+Math.random()*3+"s";if(M.k==="drift"){s.style.left="-10%";s.style.top=Math.random()*80+"%"}$("#fx").appendChild(s);setTimeout(()=>s.remove(),11000)}}
+function deco(){const d=$("#deco"),a=["✨","💜","⭐","🌸","🦋","💖"];for(let i=0;i<14;i++){const s=document.createElement("span");s.className="amb";s.textContent=a[i%a.length];s.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*90}%;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*5}s`;d.appendChild(s)}}
+const mchips=(sel)=>Object.entries(MOODS).map(([k,M])=>`<button type="button" class="chip" data-a="pick" data-v="${k}" aria-pressed="${k===sel}">${M.e} ${M.n}</button>`).join("");
+const dots=n=>"●".repeat(n)+"○".repeat(5-n);
+function ec(e){const M=MOODS[e.mood]||MOODS.happy;return `<article class="card"><div class="eh"><span class="em" aria-hidden="true">${M.e}</span><div><h3>${E(e.title)}</h3><small>${fmt(e.d)} · ${M.n} · intensity ${e.int}/5 ${dots(e.int)}</small></div></div><p class="tx">${E(e.text)}</p><div class="row"><button class="btn alt sm" data-a="fav" data-id="${e.id}" aria-pressed="${!!e.fav}">${e.fav?"♥ Favourite":"♡ Favourite"}</button><button class="btn alt sm" data-a="edit" data-id="${e.id}">Edit</button><button class="btn alt sm" data-a="del" data-id="${e.id}">Delete</button></div></article>`}
+const byNew=a=>[...a].sort((x,y)=>y.ts-x.ts);
+function pickPoem(m){const arr=POEMS[m];let used=S.lp[m]||[];let av=arr.map((_,i)=>i).filter(i=>!used.includes(i));if(!av.length){const last=used[used.length-1];used=[];av=arr.map((_,i)=>i).filter(i=>i!==last)}const i=av[Math.floor(Math.random()*av.length)];used.push(i);S.lp[m]=used;return {id:m+":"+i,mood:m,text:arr[i]}}
+const R={};
+R.home=el=>{const n=S.entries.length,h=new Date().getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening",doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+el.innerHTML=`<section class="card"><h2>${g}, dear friend 💜</h2><p>Welcome to My Little World – a cosy corner for your thoughts, moods and memories.</p><p><b>${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</b></p><p class="rem">Today’s reminder: ${REM[doy%REM.length]}</p><div class="row"><div class="stat"><b>${n}</b>${n===1?"memory":"memories"}</div><button class="btn" data-a="go" data-h="write">✏️ Quick Write</button></div></section><h2>Recent entries</h2>${n?byNew(S.entries).slice(0,3).map(ec).join(""):'<p class="card">No memories yet – your first story is waiting. ✨</p>'}`};
+function dl(){const f=filt,q=f.q.toLowerCase();const l=byNew(S.entries.filter(e=>(!q||(e.title+" "+e.text).toLowerCase().includes(q))&&(!f.m||e.mood===f.m)&&(!f.d||e.d===f.d)));$("#dl").innerHTML=l.length?l.map(ec).join(""):'<p class="card">No memories match. Try clearing the filters.</p>'}
+R.diary=el=>{el.innerHTML=`<h2>My Diary</h2><div class="card"><label for="fq">Search title or content</label><input id="fq" type="search" value="${E(filt.q)}"><label for="fm">Mood</label><select id="fm"><option value="">All moods</option>${Object.entries(MOODS).map(([k,M])=>`<option value="${k}"${filt.m===k?" selected":""}>${M.e} ${M.n}</option>`).join("")}</select><label for="fd">Date</label><input id="fd" type="date" value="${filt.d}"><button class="btn alt sm" data-a="clr">Clear filters</button></div><div id="dl"></div>`;dl()};
+R.write=el=>{if(saved)return note(el);const e=editId&&S.entries.find(x=>x.id===editId);form.mood=e?e.mood:form.mood;form.int=e?e.int:form.int;
+el.innerHTML=`<h2>${e?"Edit memory":"Write a Memory"}</h2><form class="card" id="wf" novalidate><label for="t">Title</label><input id="t" maxlength="80" value="${E(e?e.title:"")}"><label for="c">Your story</label><textarea id="c" rows="8">${E(e?e.text:"")}</textarea><p>Date: <b>${fmt(e?e.d:wDate)}</b> (added automatically)</p><fieldset><legend>How do you feel?</legend>${mchips(form.mood)}</fieldset><label for="ir">Intensity: <output id="io">${form.int}</output>/5</label><input type="range" id="ir" min="1" max="5" value="${form.int}" data-o="io"><p class="err" id="err" role="alert"></p><button class="btn">${e?"Save changes":"Save memory"}</button> ${e?'<button type="button" class="btn alt" data-a="go" data-h="diary">Cancel</button>':""}</form>${(()=>{const l=S.entries.filter(x=>x.d===wDate&&x.id!==editId);return l.length?'<h3>Earlier on this day</h3>'+l.map(ec).join(''):''})()}`};
+function saveEntry(){const t=$("#t").value.trim(),c=$("#c").value.trim();if(!c){$("#err").textContent="Please write a little something before saving.";$("#c").focus();return}const d=editId?(S.entries.find(x=>x.id===editId)||{}).d||wDate:wDate;const entry={id:editId||uid(),title:t||"Untitled memory",text:c,d,mood:form.mood,int:form.int,ts:Date.now(),fav:editId?(S.entries.find(x=>x.id===editId)||{}).fav:false};if(editId){S.entries=S.entries.map(x=>x.id===editId?entry:x);editId=null;if(!save())return;toast("Memory updated 💜");go("diary")}else{S.entries.push(entry);if(!save())return;saved={entry,poem:pickPoem(form.mood)};save();burst(form.mood);go("write")}}
+function note(el){const{entry,poem}=saved,M=MOODS[entry.mood]||MOODS.happy;el.innerHTML=`<section class="card"><h2>Saved with love 💜</h2><p><b>${E(entry.title)}</b> · ${fmt(entry.d)} · ${M.e} ${M.n}</p><div class="poem t" id="pm"></div><div class="row"><button class="btn alt sm" data-a="glow">Sparkle glow</button><button class="btn alt sm" data-a="again">New poem</button><button class="btn" data-a="go" data-h="diary">View in Diary</button><button class="btn alt" data-a="new">Write another</button></div></section>`;typePoem(poem.text)}
+function typePoem(txt){clearTimeout(typer);const p=$("#pm");if(!p)return;if(reduce){p.textContent=txt;p.classList.remove("t");return}p.textContent="";p.classList.add("t");let i=0;(function step(){if(!$("#pm"))return;p.textContent=txt.slice(0,++i);if(i<txt.length)typer=setTimeout(step,28);else p.classList.remove("t")})()}
+R.mood=el=>{const l=byNew(S.moods).slice(0,14);el.innerHTML=`<h2>Mood Tracker</h2><form class="card" id="mf"><fieldset><legend>Pick a mood</legend>${mchips(form.mood)}</fieldset><label for="mr">Intensity: <output id="mo">${form.int}</output>/5</label><input type="range" id="mr" min="1" max="5" value="${form.int}" data-o="mo"><button class="btn">Log mood</button></form><div class="card"><h3>Recent check-ins</h3>${l.length?l.map(m=>{const M=MOODS[m.mood]||MOODS.happy;return `<p>${M.e} <b>${M.n}</b> · ${m.int}/5 ${dots(m.int)} <small>${new Date(m.ts).toLocaleString()}</small></p>`}).join(""):'<p class="mu">No check-ins yet.</p>'}</div>`};
+let rec=null,chunks=[],audUrl=null,audBlob=null;
+function stopRec(){try{if(rec&&rec.state!=="inactive")rec.stop()}catch(e){}try{rec&&rec.stream&&rec.stream.getTracks().forEach(t=>t.stop())}catch(e){}rec=null}
+R.voice=el=>{const ok=!!(navigator.mediaDevices&&window.MediaRecorder);el.innerHTML=`<h2>Voice Diary</h2><div class="card">${ok?'<div class="row"><button class="btn" id="vr">🎙️ Start recording</button><button class="btn alt" id="vs" disabled>⏹ Stop</button></div><p class="mu" id="vst">Ready when you are.</p><audio id="vp" controls style="width:100%" hidden></audio><div class="row"><button class="btn" id="vsave" disabled>Save recording</button><a class="btn alt" id="vdl" hidden>Download</a></div>':'<p class="mu">Voice recording isn’t supported in this browser.</p>'}</div><div class="card"><h3>Saved recordings</h3><div id="vlist"><p class="mu">Loading…</p></div></div>`;if(!ok)return loadAud();
+$("#vr").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=()=>{audBlob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});audUrl=URL.createObjectURL(audBlob);const p=$("#vp");p.src=audUrl;p.hidden=false;$("#vsave").disabled=false;const a=$("#vdl");a.href=audUrl;a.download="memory-"+iso(new Date())+".webm";a.hidden=false;$("#vst").textContent="Recording ready."};rec.start();$("#vr").disabled=true;$("#vs").disabled=false;$("#vst").textContent="Recording…"}catch(e){$("#vst").textContent="Microphone permission was blocked or unavailable."}};
+$("#vs").onclick=()=>{stopRec();$("#vr").disabled=false;$("#vs").disabled=true};
+$("#vsave").onclick=async()=>{if(!audBlob)return;await putAud(audBlob);toast("Recording saved 🎙️");loadAud()};loadAud()};
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open("dd_audio",1);q.onupgradeneeded=()=>q.result.createObjectStore("a",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function putAud(blob){const db=await idb();return new Promise((ok,no)=>{const tx=db.transaction("a","readwrite");tx.objectStore("a").put({id:uid(),ts:Date.now(),blob});tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}
+async function loadAud(){const box=$("#vlist");if(!box)return;try{const db=await idb();const rows=await new Promise((ok,no)=>{const r=db.transaction("a").objectStore("a").getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(!rows.length){box.innerHTML='<p class="mu">No recordings saved yet.</p>';return}box.innerHTML=rows.sort((a,b)=>b.ts-a.ts).map(r=>{const u=URL.createObjectURL(r.blob);return `<div class="card"><small>${new Date(r.ts).toLocaleString()}</small><audio controls src="${u}" style="width:100%"></audio><button class="btn alt sm" data-a="adel" data-id="${r.id}">Delete</button></div>`}).join("")}catch(e){box.innerHTML='<p class="mu">Couldn’t open audio storage.</p>'}}
+const ST=["💜","🌸","✨","⭐","🦋","🌙","☁️","💖","🍀","🎀","🍓","🌈","🧸","💌","🕯️","☕"];
+R.stickers=el=>{el.innerHTML=`<h2>Stickers</h2><div class="card"><div class="row">${ST.map(s=>`<button type="button" class="chip" data-a="addst" data-v="${s}">${s}</button>`).join("")}</div><div class="stage" id="stage"></div><div class="row"><button class="btn alt sm" data-a="bigger">Bigger</button><button class="btn alt sm" data-a="smaller">Smaller</button><button class="btn alt sm" data-a="rmst">Remove selected</button><button class="btn alt sm" data-a="clrst">Clear stage</button></div></div>`;drawSt()};
+function drawSt(){const st=$("#stage");if(!st)return;st.innerHTML="";S.st.forEach(o=>{const d=document.createElement("div");d.className="stk"+(o.id===selSt?" on":"");d.textContent=o.e;d.style.cssText=`left:${o.x}%;top:${o.y}%;font-size:${o.z||36}px`;d.tabIndex=0;d.onpointerdown=e=>{selSt=o.id;drawSt();const rect=st.getBoundingClientRect();const move=ev=>{o.x=Math.max(0,Math.min(90,(ev.clientX-rect.left)/rect.width*100));o.y=Math.max(0,Math.min(85,(ev.clientY-rect.top)/rect.height*100));d.style.left=o.x+"%";d.style.top=o.y+"%"};const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);save()};addEventListener("pointermove",move);addEventListener("pointerup",up)};st.appendChild(d)})}
+R.themes=el=>{el.innerHTML=`<h2>Wallpapers &amp; Themes</h2><div class="grid">${Object.entries(THEMES).map(([k,t])=>`<div class="card"><div class="th" style="background:${t.bg}"></div><b>${E(t.n)}</b><div class="row"><button class="btn sm" data-a="theme" data-v="${k}">${S.theme===k?"Active":"Apply"}</button></div></div>`).join("")}</div><div class="card"><h3>Custom wallpaper</h3><input type="file" id="wf2" accept="image/*"><div class="row"><button class="btn alt sm" data-a="nowall">Use theme background</button></div></div>`};
+R.calendar=el=>{const first=new Date(cal.y,cal.m,1),start=first.getDay(),days=new Date(cal.y,cal.m+1,0).getDate();const counts={};S.entries.forEach(e=>counts[e.d]=(counts[e.d]||0)+1);const tod=iso(new Date());
+let cells="";for(let i=0;i<start;i++)cells+="<span></span>";for(let d=1;d<=days;d++){const k=cal.y+"-"+p2(cal.m+1)+"-"+p2(d),c=counts[k]||0;cells+=`<button type="button" data-a="day" data-v="${k}" class="${c?"has":""} ${k===tod?"tod":""} ${k===cal.sel?"sel":""}">${d}${c?`<i>${c}</i>`:""}</button>`}
+const list=S.entries.filter(e=>e.d===cal.sel);
+el.innerHTML=`<h2>Calendar</h2><div class="card"><div class="row"><button class="btn alt sm" data-a="pm">‹ Prev</button><b>${first.toLocaleDateString(undefined,{month:"long",year:"numeric"})}</b><button class="btn alt sm" data-a="nm">Next ›</button></div><div class="cal"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>${cells}</div></div><h3>Memories on ${fmt(cal.sel)}</h3>${list.length?list.map(ec).join(""):`<p class="card">Nothing written on this day yet. <button class="btn sm" data-a="wday" data-v="${cal.sel}">Write for this day</button></p>`}`};
+R.favorites=el=>{const l=byNew(S.entries.filter(e=>e.fav));el.innerHTML=`<h2>Favourites</h2>${l.length?l.map(ec).join(""):'<p class="card">No favourites yet – tap ♡ Favourite on any memory.</p>'}`};
+R.settings=el=>{const hasPin=!!S.pin;el.innerHTML=`<h2>Settings</h2><div class="card"><h3>Appearance</h3><div class="row"><button class="btn alt sm" data-a="dark" data-v="auto">Auto</button><button class="btn alt sm" data-a="dark" data-v="light">Light</button><button class="btn alt sm" data-a="dark" data-v="dark">Dark</button></div></div><div class="card"><h3>Passcode lock</h3><p class="mu">${hasPin?"Passcode is enabled.":"No passcode set."}</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="New 4–8 digit passcode"><button class="btn sm" data-a="setpin">Save passcode</button> ${hasPin?'<button class="btn alt sm" data-a="clrpin">Remove passcode</button>':""}</div><div class="card"><h3>Backup &amp; restore</h3><div class="row"><button class="btn sm" data-a="exp">Export JSON</button><label class="btn alt sm">Import JSON<input type="file" id="imp" accept="application/json" hidden></label></div></div>`};
+R.about=el=>{el.innerHTML=`<h2>About My Little World</h2><div class="card"><p><b>My Little World v1.0.0</b> · Designed &amp; Developed by Nirmala D</p><p>A private, offline-first journal for memories, moods, poems, stickers and voice notes. Everything stays in your browser.</p></div>`};
+function go(v){cur=v;stopRec();const el=$("#main");(R[v]||R.home)(el);$$("#nav a").forEach(a=>a.dataset.h===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("#nav").hidden=true;$("#dots").setAttribute("aria-expanded","false");scrollTo(0,0)}
+$("#nav").innerHTML=VIEWS.map(([h,l,i])=>`<a href="#${h}" data-h="${h}">${i} ${l}</a>`).join("");
+$("#dots").onclick=()=>{const m=$("#nav"),open=m.hidden;m.hidden=!open;$("#dots").setAttribute("aria-expanded",String(open))};
+addEventListener("click",e=>{if(!e.target.closest(".appbar")){$("#nav").hidden=true;$("#dots").setAttribute("aria-expanded","false")}});
+$("#main").addEventListener("input",e=>{const o=e.target.dataset.o;if(o)$("#"+o).textContent=e.target.value;if(e.target.id==="fq"){filt.q=e.target.value;dl()}if(e.target.id==="fm"){filt.m=e.target.value;dl()}if(e.target.id==="fd"){filt.d=e.target.value;dl()}if(e.target.id==="wf2"){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem(WK,r.result);S.wall=true;save();apply();toast("Wallpaper applied 🖼️")}catch(err){toast("Image too large for browser storage.")}};r.readAsDataURL(f)}if(e.target.id==="imp"){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.entries)){Object.assign(S,d);save();apply();toast("Backup restored ✨");go("home")}}catch(err){toast("Invalid backup file.")}};r.readAsText(f)}});
+$("#main").addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="wf")saveEntry();if(e.target.id==="mf"){S.moods.push({id:uid(),mood:form.mood,int:form.int,ts:Date.now()});if(!save())return;burst(form.mood,18);toast("Mood logged "+MOODS[form.mood].e);go("mood")}});
+$("#main").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;
+if(a==="go"){saved=null;editId=null;go(v)}
+if(a==="pick"){form.mood=v;$$(".chip[data-a=pick]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)))}
+if(a==="clr"){filt={q:"",m:"",d:""};go("diary")}
+if(a==="fav"){S.entries=S.entries.map(x=>x.id===id?{...x,fav:!x.fav}:x);save();go(cur)}
+if(a==="edit"){editId=id;saved=null;go("write")}
+if(a==="del")ask("Delete this memory? This can’t be undone.",()=>{S.entries=S.entries.filter(x=>x.id!==id);save();go(cur)})
+if(a==="glow")$("#pm").classList.toggle("glow");
+if(a==="again"&&saved){saved.poem=pickPoem(saved.entry.mood);save();typePoem(saved.poem.text)}
+if(a==="new"){saved=null;editId=null;wDate=iso(new Date());go("write")}
+if(a==="adel")ask("Delete this voice recording?",async()=>{const db=await idb();const tx=db.transaction("a","readwrite");tx.objectStore("a").delete(id);tx.oncomplete=loadAud})
+if(a==="addst"){const o={id:uid(),e:v,x:15+Math.random()*60,y:15+Math.random()*55,z:38};S.st.push(o);selSt=o.id;save();drawSt()}
+if(a==="bigger"){const o=S.st.find(x=>x.id===selSt);if(o){o.z=Math.min(120,(o.z||38)+10);save();drawSt()}}
+if(a==="smaller"){const o=S.st.find(x=>x.id===selSt);if(o){o.z=Math.max(20,(o.z||38)-10);save();drawSt()}}
+if(a==="rmst"){S.st=S.st.filter(x=>x.id!==selSt);selSt=null;save();drawSt()}
+if(a==="clrst")ask("Clear all stickers?",()=>{S.st=[];selSt=null;save();drawSt()})
+if(a==="theme"){S.theme=v;S.wall=false;save();apply();go("themes")}
+if(a==="nowall"){S.wall=false;save();apply();toast("Theme background restored");go("themes")}
+if(a==="pm"){cal.m--;if(cal.m<0){cal.m=11;cal.y--}go("calendar")}
+if(a==="nm"){cal.m++;if(cal.m>11){cal.m=0;cal.y++}go("calendar")}
+if(a==="day"){cal.sel=v;go("calendar")}
+if(a==="wday"){wDate=v;editId=null;saved=null;go("write")}
+if(a==="dark"){S.dark=v==="auto"?null:v==="dark";save();apply();toast("Appearance updated")}
+if(a==="setpin"){const p=$("#pin").value.trim();if(p.length<4){toast("Enter at least 4 digits.");return}S.pin=p;save();toast("Passcode saved 🔒");go("settings")}
+if(a==="clrpin"){delete S.pin;save();toast("Passcode removed");go("settings")}
+if(a==="exp"){const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const a2=document.createElement("a");a2.href=u;a2.download="my-little-world-backup-"+iso(new Date())+".json";a2.click();URL.revokeObjectURL(u)}});
+function unlock(){$("#lock").hidden=true;go(location.hash.slice(1)||"home")}
+function showLock(){const l=$("#lock");l.hidden=false;if(!S.pin){l.innerHTML=`<div class="box"><p class="logo">💜 My Little World</p><p>Opening your little world…</p><div class="bar"><i></i></div></div>`;setTimeout(unlock,1600);return}
+l.innerHTML=`<div class="box"><p class="logo">💜 My Little World</p><p>Enter your passcode</p><input id="lp" type="password" inputmode="numeric" maxlength="8" placeholder="Passcode"><p class="err" id="lerr"></p><button class="btn" id="lgo">Unlock</button></div>`;
+const goPin=()=>{if($("#lp").value===S.pin)unlock();else $("#lerr").textContent="Wrong passcode."};$("#lgo").onclick=goPin;$("#lp").onkeydown=e=>e.key==="Enter"&&goPin();$("#lp").focus()}
+apply();deco();showLock();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
+
+
+
