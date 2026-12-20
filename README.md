@@ -1,6 +1,6 @@
 💜 My Little World
 
-🔗 Live Link:  
+🔗 Live Link:https://nirmala2006.github.io/My-Little-World-/
 Every day has a story.
 
 My Little World is a dreamy lavender diary app that runs in your browser. Open the calendar, tap any date and write your memory for that day. No sign-up, no backend and no paid services.
